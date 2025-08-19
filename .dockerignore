@@ -1,0 +1,17 @@
+# Ignore les dossiers de build et de dépendances de .NET
+**/bin/
+**/obj/
+
+# Ignore le dossier des dépendances de Node.js (très important !)
+Frontend/node_modules/
+
+# Ignore les fichiers liés à Docker lui-même
+docker-compose.yml
+.dockerignore
+
+# Ignore les dossiers de configuration des IDE
+.vs/
+.vscode/
+
+# Ignore le dossier Git
+.git/

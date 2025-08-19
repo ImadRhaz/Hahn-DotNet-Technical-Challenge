@@ -1,0 +1,31 @@
+# La ligne 'version' est optionnelle, vous pouvez la garder ou l'enlever.
+version: '3.8'
+
+services:
+  # Service pour la base de données
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: taskmanager-db
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "YourStrong(!)Password123"
+    ports:
+      - "1433:1433"
+
+  # Service pour votre API
+  api:
+    container_name: taskmanager-api
+    build:
+      context: .
+      dockerfile: Backend/src/API/Dockerfile
+    ports:
+      - "8080:80"
+      - "8081:443"
+    depends_on:
+      - db
+    # --- SECTION CORRIGÉE ---
+    # On utilise maintenant le format "KEY=VALUE" pour TOUTES les variables.
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Server=db;Database=TaskManagerDb;User Id=sa;Password=YourStrong(!)Password123;TrustServerCertificate=True
